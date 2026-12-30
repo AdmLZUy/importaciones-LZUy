@@ -500,7 +500,7 @@ body::before {
               }))))),
       h('p', { className: 'hint', style: { marginTop: 4 } },
         'Marzo (USD ' + money(est.medias[2].media) + ') y agosto (USD ' + money(est.medias[7].media) +
-        ') son los meses más cargados. Diciembre todavía promedia un solo año, porque 2026 no llegó a fin de año.'));
+        ') son los meses más cargados.'));
   }
 
   /* ---------- App ---------- */
@@ -545,17 +545,17 @@ body::before {
       return f.reduce(function (m, r) { return !m || r.v > m.v ? r : m; }, null);
     }, [year, estado]);
 
-    var eneNov25 = useMemo(function () {
-      return DATA.filter(function (r) { return r.mo === 'USD' && r.y === 2025 && r.mes <= 11; })
+    var eneDic25 = useMemo(function () {
+      return DATA.filter(function (r) { return r.mo === 'USD' && r.y === 2025 && r.mes <= 12; })
         .reduce(function (s, r) { return s + r.v; }, 0);
     }, [estado]);
-    var varPct = ((k26.totUsd - eneNov25) / eneNov25) * 100;
+    var varPct = ((k26.totUsd - eneDic25) / eneDic25) * 100;
 
     var notaUsd;
     if (year === 'all') {
       notaUsd = h('span', null, '2025: ', h('b', null, money(k25.totUsd)), ' · 2026: ', h('b', null, money(k26.totUsd)));
     } else if (year === '2026') {
-      notaUsd = h('span', null, 'Enero-noviembre, ', h('span', { className: varPct >= 0 ? 'up' : 'down' }, (varPct >= 0 ? '+' : '') + nf1.format(varPct) + ' %'), ' contra igual período de 2025');
+      notaUsd = h('span', null, 'Año completo, ', h('span', { className: varPct >= 0 ? 'up' : 'down' }, (varPct >= 0 ? '+' : '') + nf1.format(varPct) + ' %'), ' contra 2025');
     } else {
       notaUsd = h('span', null, 'Año completo · factura mayor: ', h('b', null, money(mayor ? mayor.v : 0)),
         mayor ? ' (carpeta ' + mayor.c + ')' : '');
@@ -596,7 +596,7 @@ body::before {
       h('header', { className: 'head' },
         h('div', { className: 'grow' },
           h('h1', null, 'Importaciones Lazar'),
-          h('p', { className: 'sub' }, '111 facturas · enero 2025 a noviembre 2026 · fuente: planilla Vencimientos')),
+          h('p', { className: 'sub' }, '112 facturas · enero 2025 a diciembre 2026 · fuente: planilla Vencimientos')),
         h('div', { className: 'fld' },
           h('span', null, 'Año'),
           h('div', { className: 'seg', role: 'group', 'aria-label': 'Filtrar por año' },
@@ -657,11 +657,11 @@ body::before {
           h('h3', null, 'Cómo se armaron estos números'),
           h('ul', null,
             h('li', null, 'Cada factura se cuenta una sola vez: la planilla Vencimientos lista un renglón por cuota, y acá se suman las cuotas de cada factura. El período es la ', h('b', null, 'fecha de la factura'), ', no la del vencimiento.'),
-            h('li', null, 'Datos tomados de la planilla Vencimientos actualizada al ', h('b', null, '23/11/2026'), '.'),
+            h('li', null, 'Datos tomados de la planilla Vencimientos actualizada al ', h('b', null, '30/12/2026'), '.'),
             h('li', null, 'Dólares y euros van siempre separados, ', h('b', null, 'sin convertir'), '. Los euros son solo estándares EDQM.'),
-            h('li', null, h('b', null, 'Dipirona sódica: '), 'desde 2026 se compra en plaza, así que deja de ser importación. Explica que WELDING no aparezca en 2026 y la caída de las compras a terceros. Descontada la dipirona de 2025, las compras a terceros ', h('b', null, 'suben 8,4 %'), ' (USD 463.224 contra USD 502.120).'),
+            h('li', null, h('b', null, 'Dipirona sódica: '), 'desde 2026 se compra en plaza, así que deja de ser importación. Explica que WELDING no aparezca en 2026 y la caída de las compras a terceros. Descontada la dipirona de 2025, las compras a terceros ', h('b', null, 'suben 9,0 %'), ' (USD 463.224 contra USD 504.920).'),
             h('li', null, 'Las facturas ', h('b', null, 'SGD'), ' (sin giro de divisas) no están en Vencimientos porque no generan pago, así que quedan fuera de todo el tablero.'),
-            h('li', null, '2026 llega hasta ', h('b', null, 'noviembre'), ': cualquier comparación anual se hace contra el mismo tramo de 2025.')))));
+            h('li', null, '2026 ya tiene datos en los ', h('b', null, 'doce meses'), ', aunque diciembre recién empieza a cargarse: la comparación anual toma el año completo en ambos casos.')))));
   }
 
   ReactDOM.createRoot(document.getElementById('root')).render(h(App));
